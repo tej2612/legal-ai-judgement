@@ -1,0 +1,225 @@
+/* ═══════════════════════════════════════════════════════════
+   Legal AI Judgement — Global Design System
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Google Fonts are loaded via index.html ── */
+
+/* ── Design Tokens ─────────────────────────── */
+:root {
+  /* Core palette */
+  --clr-bg:        #0a0c14;
+  --clr-surface:   #111420;
+  --clr-surface-2: #181c2e;
+  --clr-border:    rgba(99, 115, 255, 0.18);
+  --clr-border-2:  rgba(99, 115, 255, 0.08);
+
+  /* Accent gradient — deep violet to cyan */
+  --clr-accent-1:  #6366f1;   /* indigo */
+  --clr-accent-2:  #8b5cf6;   /* violet */
+  --clr-accent-3:  #22d3ee;   /* cyan */
+  --clr-accent-gold: #f59e0b; /* amber — judgement highlight */
+
+  /* Text */
+  --clr-text:      #e8eaf6;
+  --clr-text-muted:#9095b8;
+  --clr-text-dim:  #5a5f7a;
+
+  /* Status */
+  --clr-success:   #10b981;
+  --clr-warning:   #f59e0b;
+  --clr-error:     #ef4444;
+
+  /* Typography */
+  --font-sans:  'Inter', system-ui, sans-serif;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+
+  /* Spacing */
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  22px;
+  --radius-xl:  32px;
+
+  /* Shadows */
+  --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.15);
+  --shadow-card: 0 4px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Reset ──────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animated gradient mesh background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(99,102,241,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 75%, rgba(139,92,246,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 0%,  rgba(34,211,238,0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root { position: relative; z-index: 1; }
+
+/* ── Scrollbar ──────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--clr-surface); }
+::-webkit-scrollbar-thumb { background: var(--clr-accent-1); border-radius: 3px; }
+
+/* ── Typography helpers ─────────────────────── */
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+
+.serif { font-family: var(--font-serif); }
+.gradient-text {
+  background: linear-gradient(135deg, var(--clr-accent-1), var(--clr-accent-3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Card ───────────────────────────────────── */
+.card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+
+/* ── Glass morphism surface ─────────────────── */
+.glass {
+  background: rgba(17, 20, 32, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+}
+
+/* ── Buttons ────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--clr-accent-1), var(--clr-accent-2));
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.5);
+}
+.btn-primary:active:not(:disabled) { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--clr-text-muted);
+  border: 1px solid var(--clr-border);
+}
+.btn-ghost:hover { background: var(--clr-surface-2); color: var(--clr-text); }
+
+/* ── Form elements ──────────────────────────── */
+textarea, input, select {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  background: var(--clr-surface-2);
+  color: var(--clr-text);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+textarea:focus, input:focus, select:focus {
+  border-color: var(--clr-accent-1);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+select { cursor: pointer; }
+
+/* ── Badge ──────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.badge-us      { background: rgba(99,102,241,0.15); color: var(--clr-accent-1); border: 1px solid rgba(99,102,241,0.25); }
+.badge-indian  { background: rgba(245,158,11,0.15); color: var(--clr-accent-gold); border: 1px solid rgba(245,158,11,0.25); }
+.badge-success { background: rgba(16,185,129,0.15); color: var(--clr-success); border: 1px solid rgba(16,185,129,0.25); }
+
+/* ── Loader spinner ─────────────────────────── */
+.spinner {
+  width: 24px; height: 24px;
+  border: 3px solid rgba(99,102,241,0.2);
+  border-top-color: var(--clr-accent-1);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Fade-in animation ──────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeInUp 0.4s ease both; }
+
+/* ── Section divider ────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clr-border), transparent);
+  margin: 24px 0;
+}
+
+/* ── Utility ────────────────────────────────── */
+.text-muted  { color: var(--clr-text-muted); }
+.text-sm     { font-size: 0.85rem; }
+.text-xs     { font-size: 0.75rem; }
+.text-center { text-align: center; }
+.flex        { display: flex; }
+.flex-col    { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2       { gap: 8px; }
+.gap-4       { gap: 16px; }
+.gap-6       { gap: 24px; }
+.mt-2        { margin-top: 8px; }
+.mt-4        { margin-top: 16px; }
+.mt-6        { margin-top: 24px; }
+.w-full      { width: 100%; }

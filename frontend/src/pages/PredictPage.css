@@ -1,0 +1,103 @@
+.predict-page { display: flex; flex-direction: column; gap: 32px; }
+
+.predict-header h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.predict-header p { max-width: 600px; margin-top: 12px; line-height: 1.7; }
+
+.predict-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .predict-layout { grid-template-columns: 1fr; }
+}
+
+/* Form */
+.input-panel { display: flex; flex-direction: column; gap: 20px; }
+
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-label { font-size: 0.85rem; font-weight: 600; color: var(--clr-text-muted); letter-spacing: 0.03em; text-transform: uppercase; }
+.form-label-row { display: flex; justify-content: space-between; align-items: center; }
+
+/* Approach tabs */
+.approach-tabs { display: flex; gap: 8px; }
+.approach-tab {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--clr-border);
+  background: var(--clr-surface-2);
+  color: var(--clr-text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-sans);
+}
+.approach-tab:hover { color: var(--clr-text); border-color: rgba(99,102,241,0.3); }
+.active-us {
+  background: rgba(99,102,241,0.12);
+  border-color: rgba(99,102,241,0.4);
+  color: var(--clr-accent-1);
+}
+.active-indian {
+  background: rgba(245,158,11,0.1);
+  border-color: rgba(245,158,11,0.35);
+  color: var(--clr-accent-gold);
+}
+
+/* Range slider */
+.range-slider {
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--clr-surface-2);
+  border: none;
+  padding: 0;
+}
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--clr-accent-1);
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(99,102,241,0.4);
+}
+
+/* Result panel */
+.result-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  gap: 16px;
+}
+.empty-icon { font-size: 3rem; filter: grayscale(0.4); }
+
+.error-card { border-color: rgba(239,68,68,0.3); }
+
+/* Prediction result */
+.prediction-card { }
+.prediction-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--clr-text);
+  white-space: pre-wrap;
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border-2);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+/* Laws */
+.laws-list { display: flex; flex-direction: column; gap: 12px; }
+.law-item {
+  padding: 12px 16px;
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border-2);
+  border-radius: var(--radius-sm);
+}
+.law-meta { margin-bottom: 6px; display: flex; gap: 8px; }
+.law-content { color: var(--clr-text-muted); line-height: 1.6; }

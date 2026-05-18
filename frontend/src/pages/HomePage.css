@@ -1,0 +1,84 @@
+.home { display: flex; flex-direction: column; gap: 48px; }
+
+/* Hero */
+.hero { text-align: center; padding: 40px 0 0; }
+.hero-badge { margin: 0 auto 20px; width: fit-content; }
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--clr-success);
+  display: inline-block;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.hero-sub {
+  max-width: 640px;
+  margin: 0 auto 32px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.stat-card { text-align: center; }
+.stat-values { display: flex; align-items: baseline; justify-content: center; gap: 4px; margin: 4px 0; }
+.stat-num { font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; }
+.stat-sep { color: var(--clr-text-dim); font-size: 1.4rem; }
+.stat-labels { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+
+/* Approaches */
+.section-title { font-size: 1.5rem; margin-bottom: 20px; }
+.approaches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.approach-card { position: relative; overflow: hidden; }
+.approach-us::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,102,241,0.15), transparent 70%);
+}
+.approach-indian::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,158,11,0.12), transparent 70%);
+}
+.approach-flag { font-size: 1.6rem; }
+.approach-card h3 { font-size: 1.1rem; }
+.approach-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.approach-list li { font-size: 0.9rem; color: var(--clr-text-muted); display: flex; gap: 8px; align-items: flex-start; }
+.check { color: var(--clr-success); font-weight: 700; flex-shrink: 0; }
+
+/* Architecture flow */
+.arch-card { }
+.arch-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.arch-step-wrap { display: flex; align-items: center; gap: 8px; }
+.arch-step {
+  padding: 8px 16px;
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.arch-arrow { color: var(--clr-text-dim); font-size: 1.2rem; }
